@@ -329,18 +329,79 @@ def preserve_data_timestamp(data, previous):
     return data
 
 
+# Exact publication boundary. Supporting code is never committed by a refresh.
+README_BLOCKS = ('COUNTS', 'PENDING', 'RECENT', 'MEMORY_STATUS')
+OUTPUT_FILES = frozenset((
+    'README.md', 'data/profile-stats.json',
+    'assets/work-log.svg', 'assets/work-log-mobile.svg',
+    'assets/lifetime.svg', 'assets/lifetime-mobile.svg',
+))
+
+
+def readme_outside_blocks(markdown):
+    """Reject malformed/overlapping markers, then retain all protected text."""
+    spans = []
+    for key in README_BLOCKS:
+        begin, end = f'<!-- {key}:START -->', f'<!-- {key}:END -->'
+        if markdown.count(begin) != 1 or markdown.count(end) != 1:
+            raise ValueError('Missing or duplicate README marker')
+        left = markdown.index(begin) + len(begin)
+        right = markdown.index(end)
+        if right < left:
+            raise ValueError('Reversed README markers')
+        spans.append((left, right))
+    spans.sort()
+    if any(right > next_left for (_, right), (next_left, _) in zip(spans, spans[1:])):
+        raise ValueError('Overlapping README blocks')
+    for left, right in reversed(spans):
+        markdown = markdown[:left] + markdown[right:]
+    return markdown
+
+
+def validate_publication(before, after, changed_paths):
+    if not set(changed_paths).issubset(OUTPUT_FILES):
+        raise ValueError('Refresh changed a file outside the publication allowlist')
+    if readme_outside_blocks(before) != readme_outside_blocks(after):
+        raise ValueError('Refresh changed protected README text')
+
+
+def validate_checkout():
+    """Check the complete staged, unstaged and untracked publication boundary."""
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=ROOT)
+    paths = set()
+    for args in (('diff', '--name-only', '-z', 'HEAD'),
+                 ('ls-files', '--others', '--exclude-standard', '-z')):
+        paths.update(p.decode('utf-8') for p in git(*args).split(b'\0') if p)
+    before = git('show', 'HEAD:README.md').decode('utf-8')
+    after = (ROOT / 'README.md').read_bytes().decode('utf-8')
+    validate_publication(before, after, paths)
+    for filename in OUTPUT_FILES:
+        if not (ROOT / filename).is_file() or (ROOT / filename).is_symlink():
+            raise ValueError('Refresh output is missing or is a symbolic link')
+    subprocess.run(['git', 'diff', '--check', 'HEAD'], cwd=ROOT, check=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--from-snapshot', action='store_true', help='Render the existing snapshot without network requests; its timestamp remains unchanged.')
+    parser.add_argument('--validate-changes', action='store_true', help='Verify the exact publication boundary against HEAD.')
     args = parser.parse_args()
+    if args.validate_changes:
+        validate_checkout()
+        return
     data = json.loads((ROOT / 'data/profile-stats.json').read_text()) if args.from_snapshot else collect()
     if not args.from_snapshot and (ROOT / 'data/profile-stats.json').exists():
         data = preserve_data_timestamp(data, json.loads((ROOT / 'data/profile-stats.json').read_text()))
-    rendered = outputs(data, (ROOT / 'README.md').read_text())
+    original = (ROOT / 'README.md').read_bytes().decode('utf-8')
+    rendered = outputs(data, original)
+    validate_publication(original, rendered['README.md'], rendered)
+    if set(rendered) != OUTPUT_FILES:
+        raise ValueError('Unexpected renderer output set')
     for filename, content in rendered.items():
         destination = ROOT / filename
         temporary = destination.with_suffix(destination.suffix + '.tmp')
-        temporary.write_text(content, encoding='utf-8')
+        temporary.write_bytes(content.encode('utf-8'))
         temporary.replace(destination)
     print(f'Updated public/private aggregate totals and {len(data["upstream_prs"])} public upstream PRs. Only count fields are retained for private activity.')
 

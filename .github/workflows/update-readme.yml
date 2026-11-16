@@ -2,7 +2,7 @@ name: Update workshop profile
 
 on:
   schedule:
-    - cron: '3,13,23,33,43,53 * * * *'
+    - cron: '3,8,13,18,23,28,33,38,43,48,53,58 * * * *'
   workflow_dispatch:
 
 concurrency:
@@ -12,6 +12,9 @@ concurrency:
 permissions:
   contents: write
 
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+
 jobs:
   update:
     if: github.event_name == 'workflow_dispatch' || vars.PROFILE_STATS_ENABLED == 'true'
@@ -19,11 +22,17 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          clean: true
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Check the stats generator
-        run: python -m unittest discover -s tests -v
+        run: |
+          test -z "$(git status --porcelain)"
+          python -m unittest discover -s tests -v
+          test -z "$(git status --porcelain)"
       - name: Refresh public contribution data and workshop images
         env:
           GH_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
@@ -33,14 +42,21 @@ jobs:
             exit 1
           fi
           python scripts/update_profile.py
+          python scripts/update_profile.py --validate-changes
       - name: Commit the refreshed files
         run: |
-          git add README.md data/profile-stats.json assets/work-log*.svg assets/lifetime*.svg
+          python scripts/update_profile.py --validate-changes
+          git add -- README.md data/profile-stats.json assets/work-log.svg assets/work-log-mobile.svg assets/lifetime.svg assets/lifetime-mobile.svg
+          git diff --cached --check
           if git diff --cached --quiet; then
-            echo 'No changes.'
+            echo "$(date -u +%FT%TZ) No changes. HEAD=$(git rev-parse HEAD)"
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'chore: refresh workshop activity and contribution status'
           git push
+          echo "$(date -u +%FT%TZ) Published commit $(git rev-parse HEAD)"
+      - name: Record refresh failure
+        if: failure()
+        run: echo "$(date -u +%FT%TZ) Refresh failed; no partial update is intentionally published. Inspect failed step; next scheduled run retries."

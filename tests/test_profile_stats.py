@@ -100,5 +100,66 @@ class SourceAndUpdateTests(unittest.TestCase):
         self.assertIn('0 directly merged upstream PRs', result)
 
 
+class PublicationBoundaryTests(unittest.TestCase):
+    def source(self):
+        return 'Biography\n' + '\n'.join(
+            f'<!-- {key}:START -->old<!-- {key}:END -->'
+            for key in stats.README_BLOCKS) + '\nArtwork\n'
+
+    def test_permitted_blocks_only(self):
+        before = self.source()
+        after = before.replace('old', 'new')
+        stats.validate_publication(before, after, stats.OUTPUT_FILES)
+
+    def test_biography_change_rejected(self):
+        before = self.source()
+        with self.assertRaises(ValueError):
+            stats.validate_publication(before, before.replace('Biography', 'Changed'), ['README.md'])
+
+    def test_extra_svg_or_supporting_file_rejected(self):
+        for path in ('assets/work-log-secret.svg', 'scripts/update_profile.py', '.github/workflows/update-readme.yml'):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                stats.validate_publication(self.source(), self.source(), [path])
+
+    def test_marker_injection_rejected(self):
+        before = self.source()
+        with self.assertRaises(ValueError):
+            stats.validate_publication(before, before + '<!-- COUNTS:START -->', ['README.md'])
+
+    def test_reversed_markers_rejected(self):
+        with self.assertRaises(ValueError):
+            stats.readme_outside_blocks(self.source().replace(
+                '<!-- COUNTS:START -->old<!-- COUNTS:END -->',
+                '<!-- COUNTS:END -->old<!-- COUNTS:START -->'))
+
+    def test_nested_markers_rejected(self):
+        source = '<!-- COUNTS:START --><!-- PENDING:START -->old<!-- PENDING:END --><!-- COUNTS:END -->'
+        source += '<!-- RECENT:START --><!-- RECENT:END --><!-- MEMORY_STATUS:START --><!-- MEMORY_STATUS:END -->'
+        with self.assertRaises(ValueError):
+            stats.readme_outside_blocks(source)
+
+    def test_checkout_rejects_untracked_file(self):
+        before = self.source().encode()
+        with patch.object(stats.subprocess, 'check_output', side_effect=[b'', b'leak.json\0', before]), patch.object(stats.pathlib.Path, 'read_bytes', return_value=before):
+            with self.assertRaises(ValueError):
+                stats.validate_checkout()
+
+    def test_checkout_checks_diff_and_rejects_symlink(self):
+        before = self.source().encode()
+        with patch.object(stats.subprocess, 'check_output', side_effect=[b'README.md\0', b'', before]), patch.object(stats.pathlib.Path, 'read_bytes', return_value=before), patch.object(stats.pathlib.Path, 'is_file', return_value=True), patch.object(stats.pathlib.Path, 'is_symlink', return_value=False), patch.object(stats.subprocess, 'run') as run:
+            stats.validate_checkout()
+            run.assert_called_once_with(['git', 'diff', '--check', 'HEAD'], cwd=stats.ROOT, check=True)
+        with patch.object(stats.subprocess, 'check_output', side_effect=[b'', b'', before]), patch.object(stats.pathlib.Path, 'read_bytes', return_value=before), patch.object(stats.pathlib.Path, 'is_file', return_value=True), patch.object(stats.pathlib.Path, 'is_symlink', return_value=True):
+            with self.assertRaises(ValueError):
+                stats.validate_checkout()
+
+    def test_line_endings_outside_blocks_preserved(self):
+        before = self.source().replace('\n', '\r\n')
+        after = before.replace('old', 'new')
+        stats.validate_publication(before, after, ['README.md'])
+        with self.assertRaises(ValueError):
+            stats.validate_publication(before, after.replace('\r\n', '\n'), ['README.md'])
+
+
 if __name__ == '__main__':
     unittest.main()
