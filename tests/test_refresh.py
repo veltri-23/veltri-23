@@ -10,9 +10,9 @@ BOT_EMAIL = 'profile-refresh@veltri-lab.invalid'
 
 # Stands in for scripts/update_profile.py; STUB_MODE picks what it does.
 STUB = '''import os, sys
-if '--validate-changes' in sys.argv:
-    sys.exit(0)
 mode = os.environ['STUB_MODE']
+if '--validate-changes' in sys.argv:
+    sys.exit('stray file' if mode == 'invalid' else 0)
 if mode == 'fail':
     sys.exit('search incomplete')
 if mode == 'change':
@@ -51,6 +51,7 @@ class RefreshTests(unittest.TestCase):
         self.seed = seed
         self.runner = self.tmp / 'runner'
         git(self.tmp, 'clone', '-q', str(self.origin), str(self.runner))
+        git(self.runner, 'config', 'profile-refresh.jobclone', 'true')
         bin_dir = self.tmp / 'bin'
         bin_dir.mkdir()
         (bin_dir / 'gh').write_text(FAKE_GH)
@@ -77,7 +78,9 @@ class RefreshTests(unittest.TestCase):
         changed = git(self.tmp, '--git-dir', str(self.origin), 'diff', '--name-only', before, 'main')
         self.assertEqual(changed, 'data/profile-stats.json')
         self.assertEqual(len(self.heartbeats()), 1)
-        self.assertIn('variable set PROFILE_REFRESH_LAST_RUN', self.heartbeats()[0])
+        # The Stats freshness workflow parses exactly this format.
+        self.assertRegex(self.heartbeats()[0],
+                         r'^variable set PROFILE_REFRESH_LAST_RUN --body \d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ -R veltri-23/veltri-23$')
 
     def test_unchanged_stats_push_nothing_but_still_report_a_run(self):
         before = self.origin_head()
@@ -91,6 +94,31 @@ class RefreshTests(unittest.TestCase):
         result = self.run_refresh('fail')
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(self.origin_head(), before)
+        self.assertEqual(self.heartbeats(), [])
+
+    def test_a_failed_output_check_pushes_nothing_and_reports_no_run(self):
+        before = self.origin_head()
+        result = self.run_refresh('invalid')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.origin_head(), before)
+        self.assertEqual(self.heartbeats(), [])
+
+    def test_a_rejected_push_fails_and_reports_no_run(self):
+        hook = self.origin / 'hooks/pre-receive'
+        hook.write_text('#!/bin/sh\nexit 1\n')
+        hook.chmod(0o755)
+        before = self.origin_head()
+        result = self.run_refresh('change')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.origin_head(), before)
+        self.assertEqual(self.heartbeats(), [])
+
+    def test_refuses_to_run_outside_the_job_clone(self):
+        git(self.runner, 'config', '--unset', 'profile-refresh.jobclone')
+        (self.runner / 'README.md').write_text('unsaved work\n')
+        result = self.run_refresh('change')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual((self.runner / 'README.md').read_text(), 'unsaved work\n')
         self.assertEqual(self.heartbeats(), [])
 
     def test_leftovers_in_the_job_clone_are_discarded(self):

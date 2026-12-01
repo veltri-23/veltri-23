@@ -6,6 +6,11 @@ set -euo pipefail
 
 main() {
   cd "$(dirname "$(readlink -f "$0")")/.."
+  # The reset below would destroy work in a normal checkout; install.sh marks the job clone.
+  if [ "$(git config --get profile-refresh.jobclone || true)" != true ]; then
+    echo "Refusing to run: this is not the job clone made by refresh/install.sh." >&2
+    exit 1
+  fi
   export PYTHONDONTWRITEBYTECODE=1
   git fetch --quiet origin main
   git reset --quiet --hard origin/main

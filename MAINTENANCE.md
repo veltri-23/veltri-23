@@ -17,7 +17,7 @@ Only commit `README.md`, `data/profile-stats.json`, `assets/work-log*.svg` and `
 ## Run on a schedule
 Veltri Lab owns the schedule: a systemd user timer runs `refresh/refresh.sh` every 15 minutes, from a clone used only by that job (`~/.local/share/profile-refresh/veltri-23`). It uses the owner gh login there, which can count private and organization work, so no token is stored in GitHub. Commits come from `Profile refresh <profile-refresh@veltri-lab.invalid>`, never the owner, so they do not count as contributions.
 
-Install or update on a Linux machine with git, python3 and a gh login as the owner: `bash refresh/install.sh`. Check it with `systemctl --user list-timers profile-refresh.timer` and `journalctl --user -u profile-refresh`.
+Install or update on a Linux machine with git, python3 and a gh login as the owner: `bash refresh/install.sh`. The installed timer files are copies, so rerun it after changing them. `refresh.sh` only runs in the clone `install.sh` marks, because each run resets that clone to GitHub. Check it with `systemctl --user list-timers profile-refresh.timer` and `journalctl --user -u profile-refresh`.
 
 Each successful run stamps the Actions variable `PROFILE_REFRESH_LAST_RUN`. The `Stats freshness` workflow checks it every 6 hours and fails, which emails the owner, after 12 hours without a successful run. The gh login sits in the desktop keyring, so after a reboot refreshes wait until the owner logs in on Veltri Lab.
 
