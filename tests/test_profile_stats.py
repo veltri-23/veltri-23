@@ -93,7 +93,7 @@ class SourceAndUpdateTests(unittest.TestCase):
                dict(repository='NousResearch/hermes-agent', number=82649, title='Memory providers', state='open', merged_at=None, created_at='2026-08-09', url='https://github.com/NousResearch/hermes-agent/pull/82649', draft=False)]
         data = dict(upstream_prs=prs, updated_at='2026-11-11 00:00 UTC', upstream_merged=0, credited_releases=2,
                     credited_contributions=[dict(repository='garrytan/gbrain', original=7380, kind='implementation'), dict(repository='garrytan/gbrain', original=7136, kind='diagnosis')])
-        source = '\n'.join(f'<!-- {key}:START --><!-- {key}:END -->' for key in ['PENDING', 'COUNTS', 'MEMORY_STATUS', 'RECENT'])
+        source = '\n'.join(f'<!-- {key}:START --><!-- {key}:END -->' for key in ['PENDING', 'COUNTS', 'RECENT'])
         result = stats.readme_updates(source, data)
         self.assertIn('incorporated in release with credit', result)
         self.assertIn('diagnosis credited in release', result)
@@ -134,7 +134,7 @@ class PublicationBoundaryTests(unittest.TestCase):
 
     def test_nested_markers_rejected(self):
         source = '<!-- COUNTS:START --><!-- PENDING:START -->old<!-- PENDING:END --><!-- COUNTS:END -->'
-        source += '<!-- RECENT:START --><!-- RECENT:END --><!-- MEMORY_STATUS:START --><!-- MEMORY_STATUS:END -->'
+        source += '<!-- RECENT:START --><!-- RECENT:END -->'
         with self.assertRaises(ValueError):
             stats.readme_outside_blocks(source)
 

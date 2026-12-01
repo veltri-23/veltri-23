@@ -1,17 +1,36 @@
 <a href="https://hunter-cv.vercel.app"><img src="./assets/workshop.png" alt="Hunter Veltri — The Workshop. An illustrated room full of memory drawers, agent experiments, repaired bugs, and patches heading upstream." width="100%"></a>
 
 <p align="center">
-  <a href="#back-upstream">Back upstream</a> &nbsp; · &nbsp;
   <a href="#on-the-bench">On the bench</a> &nbsp; · &nbsp;
-  <a href="https://hunter-cv.vercel.app">Portfolio</a> &nbsp; · &nbsp;
-  <a href="mailto:veltrifinancial@gmail.com">Say hello</a>
+  <a href="#back-upstream">Back upstream</a> &nbsp; · &nbsp;
+  <a href="https://hunter-cv.vercel.app">Portfolio</a>
 </p>
 
-I'm **Hunter**, Director of AI Engineering & Business Systems at **Utah Mechanical Systems**. Previously, I built and operated the AI platform at ATFG.
-
-I've been into computers and cybersecurity since I was a kid. These days I work with AI every day, building business systems and working on the tools I use along the way.
+I'm **Hunter**. By day I'm a Director of AI Engineering & Business Systems. I've been into computers and cybersecurity since I was a kid, and these days I work with AI every day, building business systems and the tools I use along the way.
 
 My strongest stack is **Python with uv, Rust, PostgreSQL, and TypeScript**.
+
+### On the bench
+
+<table>
+<tr>
+<td width="290"><a href="https://github.com/veltri-23/spotify-for-omarchy"><img src="./assets/spotify-for-omarchy.gif" alt="Spotify for Omarchy: the panel changing color with each song" width="270"></a></td>
+<td>
+
+**[Spotify for Omarchy](https://github.com/veltri-23/spotify-for-omarchy)** &nbsp; <sub>NEW</sub><br>
+Spotify in your Omarchy bar. Every song colors the panel from its album cover, lyrics light up as they're sung, and your library and search are one click away. One line to install.
+
+</td>
+</tr>
+</table>
+
+**[MaxLevel for GHL](https://maxlevel-ghl.pages.dev/)** &nbsp; <sub>OPEN SOURCE IN DECEMBER</sub><br>
+Do anything in GoHighLevel. MaxLevel lets your AI, or your own scripts, work through your own GoHighLevel login and reach every screen and setting, not just the public API. [Join the waitlist](https://maxlevel-ghl.pages.dev/#join).
+
+**Taskathlon** &nbsp; <sub>PRE-ALPHA</sub><br>
+Get your time back without putting an AI agent on payroll. Open-source desktop automation that handles routine work locally with **$0 in agent spend**, planned for Linux and Windows.
+
+<sub>Earlier: **[VibeBloat](https://github.com/veltri-23/vibebloat)**, built for the 2026 OpenAI Hackathon. It turned coding agents' past mistakes into guards they had to follow. No longer maintained.</sub>
 
 ### Back upstream
 
@@ -24,14 +43,10 @@ My strongest stack is **Python with uv, Rust, PostgreSQL, and TypeScript**.
 </picture>
 </p>
 
-I contribute to the open-source tools I use. My contributions include a display fix for Omarchy, memory and retrieval work in GBrain, and new CLIs for Printing Press.
-
-In GBrain, I tracked a five-minute relink timeout to a missing database index. On my 116,000-page database, the same run finished in **0.6 seconds** after the change. I submitted the fix and regression tests; [Garry Tan included it in a release and credited the contribution](https://github.com/garrytan/gbrain/pull/7485).
-
-[Printing Press](https://github.com/mvanhorn/printing-press-library) has merged eight of my CLIs: Paperclip, Zillow Research, Greenhouse, Lever, OpenSky, Discord, FEC, and Scryfall. I also [fixed its multiline shell-example parser](https://github.com/mvanhorn/cli-printing-press/pull/4013). My reports on [Hermes' disabled-tool settings](https://github.com/NousResearch/hermes-agent/issues/86661) and [Orca's missing usage data](https://github.com/stablyai/orca/issues/25727) led to fixes by other contributors.
+I contribute to the open-source tools I use. In GBrain, I traced a five-minute relink timeout to a missing database index; on my 116,000-page database the same run now takes **0.6 seconds**, and [the fix shipped in a release with credit](https://github.com/garrytan/gbrain/pull/7485). [Printing Press](https://github.com/mvanhorn/printing-press-library) has merged eight of my CLIs, and I have a display fix open for Omarchy.
 
 <!-- COUNTS:START -->
-<sub>Data updated 2026-11-11 07:31 UTC · 9 directly merged upstream PRs · 5 GBrain contributions credited in releases · 6 open PRs</sub>
+<sub>Data updated 2026-12-01 04:12 UTC · 9 directly merged upstream PRs · 5 GBrain contributions credited in releases · 5 open PRs</sub>
 <!-- COUNTS:END -->
 
 <picture>
@@ -78,7 +93,6 @@ GBrain lands community work through maintainer release PRs. These original PRs a
 
 <!-- PENDING:START -->
 - [omacom/omarchy #18429](https://github.com/omacom/omarchy/pull/18429): Keep the last physical display enabled beside headless outputs (4.5)
-- [rtk-ai/rtk #3538](https://github.com/rtk-ai/rtk/pull/3538): fix(du): keep summary and depth-limited output raw
 - [NousResearch/hermes-agent #82649](https://github.com/NousResearch/hermes-agent/pull/82649): feat(memory): support standalone memory providers end to end
 - [block/buzz #4742](https://github.com/block/buzz/pull/4742): fix(workflow): honor enabled: false flag at execution time and persist it
 - [stablyai/orca #12139](https://github.com/stablyai/orca/pull/12139): fix(tasks): correct cross-repository GitHub work-item pagination
@@ -89,23 +103,6 @@ Direct merges, credited release contributions, and open proposals are counted se
 
 </details>
 
-### On the bench
-
-**Taskathlon** &nbsp; <sub>PRE-ALPHA</sub><br>
-Get your time back without putting an AI agent on payroll.
-
-Open-source desktop automation that connects your apps and handles the tasks that turn your day into a triathlon. Routine workflows run locally with **$0 in agent spend**. Planned for Linux and Windows, with optional AI for building workflows or steps that need it.
-
-**[VibeBloat](https://github.com/veltri-23/vibebloat)**<br>
-Reads coding-agent history and proposes guards for mistakes you've already run into. You approve the guards; VibeBloat then enforces them across tools such as Claude Code, Codex, and the shell without a model call.
-
-**[Hermes × GBrain](https://github.com/veltri-23/hermes-gbrain-memory)**<br>
-Connects Hermes to GBrain so it can recall useful context before answering and save new knowledge afterward. Conversation memory stays scoped to the user or profile.
-
-<!-- MEMORY_STATUS:START -->
-Requires [Hermes standalone-provider support](https://github.com/NousResearch/hermes-agent/pull/82649), proposed in an open PR.
-<!-- MEMORY_STATUS:END -->
-
 <picture>
   <source media="(max-width: 600px)" srcset="./assets/lifetime-mobile.svg">
   <img src="./assets/lifetime.svg" alt="Lifetime GitHub stats: contributions, authored merged PRs, and indexed authored commits, including public and private activity." width="100%">
@@ -113,6 +110,4 @@ Requires [Hermes standalone-provider support](https://github.com/NousResearch/he
 
 ---
 
-I'm a huge movie buff. I love to travel and game when my kids allow it, and I love being a dad.
-
-[Portfolio](https://hunter-cv.vercel.app) &nbsp; / &nbsp; [LinkedIn](https://www.linkedin.com/in/hveltri) &nbsp; / &nbsp; [Email](mailto:veltrifinancial@gmail.com)
+[Portfolio](https://hunter-cv.vercel.app) &nbsp; / &nbsp; [LinkedIn](https://www.linkedin.com/in/hveltri)

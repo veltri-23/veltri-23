@@ -295,11 +295,6 @@ def readme_updates(markdown, data):
     markdown = replace_block(markdown, 'PENDING', pending)
     summary = f'<sub>Data updated {data["updated_at"]} · {data["upstream_merged"]} directly merged upstream PRs · {data["credited_releases"]} GBrain contributions credited in releases · {len(open_prs)} open PRs</sub>'
     markdown = replace_block(markdown, 'COUNTS', summary)
-    target = next((p for p in data['upstream_prs'] if p['repository'] == 'NousResearch/hermes-agent' and p['number'] == 82649), None)
-    if not target:
-        raise ValueError('Could not verify Hermes memory-provider support')
-    status = 'merged upstream' if target['merged_at'] else ('proposed in an open PR' if target['state'] == 'open' else 'closed without a direct merge; see the discussion for its disposition')
-    markdown = replace_block(markdown, 'MEMORY_STATUS', f'Requires [Hermes standalone-provider support](https://github.com/NousResearch/hermes-agent/pull/82649), {status}.')
     latest = sorted(data['upstream_prs'], key=lambda p: p['created_at'], reverse=True)[:3]
     lines = []
     for p in latest:
@@ -330,7 +325,7 @@ def preserve_data_timestamp(data, previous):
 
 
 # Exact publication boundary. Supporting code is never committed by a refresh.
-README_BLOCKS = ('COUNTS', 'PENDING', 'RECENT', 'MEMORY_STATUS')
+README_BLOCKS = ('COUNTS', 'PENDING', 'RECENT')
 OUTPUT_FILES = frozenset((
     'README.md', 'data/profile-stats.json',
     'assets/work-log.svg', 'assets/work-log-mobile.svg',

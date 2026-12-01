@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "user": "veltri-23",
-  "updated_at": "2026-11-11 07:31 UTC",
+  "updated_at": "2026-12-01 04:12 UTC",
   "account_created": "2026-06-01",
   "years": [
     2026
@@ -786,7 +786,7 @@
     },
     {
       "date": "2026-07-14",
-      "count": 451
+      "count": 419
     },
     {
       "date": "2026-07-15",
@@ -902,7 +902,7 @@
     },
     {
       "date": "2026-08-12",
-      "count": 215
+      "count": 216
     },
     {
       "date": "2026-08-13",
@@ -942,7 +942,7 @@
     },
     {
       "date": "2026-08-22",
-      "count": 19
+      "count": 18
     },
     {
       "date": "2026-08-23",
@@ -958,7 +958,7 @@
     },
     {
       "date": "2026-08-26",
-      "count": 23
+      "count": 24
     },
     {
       "date": "2026-08-27",
@@ -1002,15 +1002,15 @@
     },
     {
       "date": "2026-09-06",
-      "count": 26
+      "count": 30
     },
     {
       "date": "2026-09-07",
-      "count": 59
+      "count": 84
     },
     {
       "date": "2026-09-08",
-      "count": 69
+      "count": 72
     },
     {
       "date": "2026-09-09",
@@ -1266,90 +1266,90 @@
     },
     {
       "date": "2026-11-11",
-      "count": 1
+      "count": 21
+    },
+    {
+      "date": "2026-11-12",
+      "count": 12
+    },
+    {
+      "date": "2026-11-13",
+      "count": 15
+    },
+    {
+      "date": "2026-11-14",
+      "count": 3
+    },
+    {
+      "date": "2026-11-15",
+      "count": 3
+    },
+    {
+      "date": "2026-11-16",
+      "count": 16
+    },
+    {
+      "date": "2026-11-17",
+      "count": 5
+    },
+    {
+      "date": "2026-11-18",
+      "count": 4
+    },
+    {
+      "date": "2026-11-19",
+      "count": 6
+    },
+    {
+      "date": "2026-11-20",
+      "count": 4
+    },
+    {
+      "date": "2026-11-21",
+      "count": 16
+    },
+    {
+      "date": "2026-11-22",
+      "count": 12
+    },
+    {
+      "date": "2026-11-23",
+      "count": 12
+    },
+    {
+      "date": "2026-11-24",
+      "count": 10
+    },
+    {
+      "date": "2026-11-25",
+      "count": 27
+    },
+    {
+      "date": "2026-11-26",
+      "count": 10
+    },
+    {
+      "date": "2026-11-27",
+      "count": 10
+    },
+    {
+      "date": "2026-11-28",
+      "count": 14
+    },
+    {
+      "date": "2026-11-29",
+      "count": 9
+    },
+    {
+      "date": "2026-11-30",
+      "count": 187
+    },
+    {
+      "date": "2026-12-01",
+      "count": 0
     }
   ],
   "recent": [
-    {
-      "date": "2025-11-12",
-      "count": 0
-    },
-    {
-      "date": "2025-11-13",
-      "count": 0
-    },
-    {
-      "date": "2025-11-14",
-      "count": 0
-    },
-    {
-      "date": "2025-11-15",
-      "count": 0
-    },
-    {
-      "date": "2025-11-16",
-      "count": 0
-    },
-    {
-      "date": "2025-11-17",
-      "count": 0
-    },
-    {
-      "date": "2025-11-18",
-      "count": 0
-    },
-    {
-      "date": "2025-11-19",
-      "count": 0
-    },
-    {
-      "date": "2025-11-20",
-      "count": 0
-    },
-    {
-      "date": "2025-11-21",
-      "count": 0
-    },
-    {
-      "date": "2025-11-22",
-      "count": 0
-    },
-    {
-      "date": "2025-11-23",
-      "count": 0
-    },
-    {
-      "date": "2025-11-24",
-      "count": 0
-    },
-    {
-      "date": "2025-11-25",
-      "count": 0
-    },
-    {
-      "date": "2025-11-26",
-      "count": 0
-    },
-    {
-      "date": "2025-11-27",
-      "count": 0
-    },
-    {
-      "date": "2025-11-28",
-      "count": 0
-    },
-    {
-      "date": "2025-11-29",
-      "count": 0
-    },
-    {
-      "date": "2025-11-30",
-      "count": 0
-    },
-    {
-      "date": "2025-12-01",
-      "count": 0
-    },
     {
       "date": "2025-12-02",
       "count": 0
@@ -2248,7 +2248,7 @@
     },
     {
       "date": "2026-07-14",
-      "count": 451
+      "count": 419
     },
     {
       "date": "2026-07-15",
@@ -2364,7 +2364,7 @@
     },
     {
       "date": "2026-08-12",
-      "count": 215
+      "count": 216
     },
     {
       "date": "2026-08-13",
@@ -2404,7 +2404,7 @@
     },
     {
       "date": "2026-08-22",
-      "count": 19
+      "count": 18
     },
     {
       "date": "2026-08-23",
@@ -2420,7 +2420,7 @@
     },
     {
       "date": "2026-08-26",
-      "count": 23
+      "count": 24
     },
     {
       "date": "2026-08-27",
@@ -2464,15 +2464,15 @@
     },
     {
       "date": "2026-09-06",
-      "count": 26
+      "count": 30
     },
     {
       "date": "2026-09-07",
-      "count": 59
+      "count": 84
     },
     {
       "date": "2026-09-08",
-      "count": 69
+      "count": 72
     },
     {
       "date": "2026-09-09",
@@ -2728,12 +2728,92 @@
     },
     {
       "date": "2026-11-11",
-      "count": 1
+      "count": 21
+    },
+    {
+      "date": "2026-11-12",
+      "count": 12
+    },
+    {
+      "date": "2026-11-13",
+      "count": 15
+    },
+    {
+      "date": "2026-11-14",
+      "count": 3
+    },
+    {
+      "date": "2026-11-15",
+      "count": 3
+    },
+    {
+      "date": "2026-11-16",
+      "count": 16
+    },
+    {
+      "date": "2026-11-17",
+      "count": 5
+    },
+    {
+      "date": "2026-11-18",
+      "count": 4
+    },
+    {
+      "date": "2026-11-19",
+      "count": 6
+    },
+    {
+      "date": "2026-11-20",
+      "count": 4
+    },
+    {
+      "date": "2026-11-21",
+      "count": 16
+    },
+    {
+      "date": "2026-11-22",
+      "count": 12
+    },
+    {
+      "date": "2026-11-23",
+      "count": 12
+    },
+    {
+      "date": "2026-11-24",
+      "count": 10
+    },
+    {
+      "date": "2026-11-25",
+      "count": 27
+    },
+    {
+      "date": "2026-11-26",
+      "count": 10
+    },
+    {
+      "date": "2026-11-27",
+      "count": 10
+    },
+    {
+      "date": "2026-11-28",
+      "count": 14
+    },
+    {
+      "date": "2026-11-29",
+      "count": 9
+    },
+    {
+      "date": "2026-11-30",
+      "count": 187
+    },
+    {
+      "date": "2026-12-01",
+      "count": 0
     }
   ],
-  "lifetime_contributions": 16681,
-  "active_days": 159,
-  "recent_contributions": 16681,
+  "lifetime_contributions": 17077,
+  "active_days": 178,
+  "recent_contributions": 17077,
   "upstream_merged": 9,
   "upstream_repositories": 12,
   "upstream_prs": [
@@ -2822,7 +2902,7 @@
       "number": 3538,
       "title": "fix(du): keep summary and depth-limited output raw",
       "url": "https://github.com/rtk-ai/rtk/pull/3538",
-      "state": "open",
+      "state": "closed",
       "draft": false,
       "merged_at": null,
       "created_at": "2026-08-11T18:46:24Z"
@@ -3041,14 +3121,14 @@
       "kind": "diagnosis"
     }
   ],
-  "lifetime_merged_prs": 362,
-  "lifetime_commits": 5840,
+  "lifetime_merged_prs": 373,
+  "lifetime_commits": 6137,
   "lifetime_breakdown": {
-    "commits_public": 326,
+    "commits_public": 328,
     "merged_prs_public": 55,
-    "commits_private": 5514,
-    "merged_prs_private": 307,
-    "merged_prs": 362,
-    "commits": 5840
+    "commits_private": 5809,
+    "merged_prs_private": 318,
+    "merged_prs": 373,
+    "commits": 6137
   }
 }
