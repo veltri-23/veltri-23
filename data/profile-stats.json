@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "user": "veltri-23",
-  "updated_at": "2026-12-01 04:12 UTC",
+  "updated_at": "2026-12-01 06:33 UTC",
   "account_created": "2026-06-01",
   "years": [
     2026
@@ -786,7 +786,7 @@
     },
     {
       "date": "2026-07-14",
-      "count": 419
+      "count": 414
     },
     {
       "date": "2026-07-15",
@@ -1342,7 +1342,7 @@
     },
     {
       "date": "2026-11-30",
-      "count": 187
+      "count": 202
     },
     {
       "date": "2026-12-01",
@@ -2248,7 +2248,7 @@
     },
     {
       "date": "2026-07-14",
-      "count": 419
+      "count": 414
     },
     {
       "date": "2026-07-15",
@@ -2804,16 +2804,16 @@
     },
     {
       "date": "2026-11-30",
-      "count": 187
+      "count": 202
     },
     {
       "date": "2026-12-01",
       "count": 0
     }
   ],
-  "lifetime_contributions": 17077,
+  "lifetime_contributions": 17087,
   "active_days": 178,
-  "recent_contributions": 17077,
+  "recent_contributions": 17087,
   "upstream_merged": 9,
   "upstream_repositories": 12,
   "upstream_prs": [
@@ -2932,7 +2932,7 @@
       "number": 82649,
       "title": "feat(memory): support standalone memory providers end to end",
       "url": "https://github.com/NousResearch/hermes-agent/pull/82649",
-      "state": "open",
+      "state": "closed",
       "draft": false,
       "merged_at": null,
       "created_at": "2026-08-09T18:37:00Z"
@@ -3121,14 +3121,14 @@
       "kind": "diagnosis"
     }
   ],
-  "lifetime_merged_prs": 373,
-  "lifetime_commits": 6137,
+  "lifetime_merged_prs": 374,
+  "lifetime_commits": 6146,
   "lifetime_breakdown": {
-    "commits_public": 328,
-    "merged_prs_public": 55,
-    "commits_private": 5809,
+    "commits_public": 414,
+    "merged_prs_public": 56,
+    "commits_private": 5732,
     "merged_prs_private": 318,
-    "merged_prs": 373,
-    "commits": 6137
+    "merged_prs": 374,
+    "commits": 6146
   }
 }
