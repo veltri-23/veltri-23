@@ -15,16 +15,13 @@ git diff --check
 Only commit `README.md`, `data/profile-stats.json`, `assets/work-log*.svg` and `assets/lifetime*.svg` after reviewing the diff. When data is unchanged, the updater retains the previous timestamp and produces no timestamp-only commit. `build_readme.py` delegates to the new updater; the legacy `readme_overrides.json` is unused.
 
 ## Run on a schedule
+Veltri Lab owns the schedule: a systemd user timer runs `refresh/refresh.sh` every 15 minutes, from a clone used only by that job (`~/.local/share/profile-refresh/veltri-23`). It uses the owner gh login there, which can count private and organization work, so no token is stored in GitHub. Commits come from `Profile refresh <profile-refresh@veltri-lab.invalid>`, never the owner, so they do not count as contributions.
 
-Use one scheduled writer: either an owner-authenticated external runner or the included GitHub Actions workflow.
+Install or update on a Linux machine with git, python3 and a gh login as the owner: `bash refresh/install.sh`. The installed timer files are copies, so rerun it after changing them. `refresh.sh` only runs in the clone `install.sh` marks, because each run resets that clone to GitHub. Check it with `systemctl --user list-timers profile-refresh.timer` and `journalctl --user -u profile-refresh`.
 
-For GitHub Actions:
+Each successful run stamps the Actions variable `PROFILE_REFRESH_LAST_RUN`. The `Stats freshness` workflow checks it every 6 hours and fails, which emails the owner, after 12 hours without a successful run. The gh login sits in the desktop keyring, so after a reboot refreshes wait until the owner logs in on Veltri Lab.
 
-1. Configure `PROFILE_STATS_TOKEN` as a repository Actions secret, authenticated as the owner with read access to the private repositories being counted. Never place a credential in source or an image URL.
-2. Run `Update workshop profile` manually and verify the resulting data and commit.
-3. Set repository Actions variable `PROFILE_STATS_ENABLED` to `true` to enable its scheduled job. The target cadence is every ten minutes, at minutes 3, 13, 23, 33, 43 and 53. Leave the variable unset or false when an external runner owns maintenance.
-
-The default `GITHUB_TOKEN` handles repository writes but cannot supply owner-wide private totals. Scheduled execution is deliberately gated until owner authentication is configured. Do not claim the schedule is running merely because the workflow file exists.
+`Update workshop profile` is manual only. It needs `PROFILE_STATS_TOKEN`; a token limited to the owner's repositories cannot see organization work and fails with an incomplete-search error.
 
 ## What the numbers mean
 
