@@ -46,7 +46,7 @@ Get your time back without putting an AI agent on payroll. Open-source desktop a
 I contribute to the open-source tools I use. In GBrain, I traced a five-minute relink timeout to a missing database index; on my 116,000-page database the same run now takes **0.6 seconds**, and [the fix shipped in a release with credit](https://github.com/garrytan/gbrain/pull/7485). [Printing Press](https://github.com/mvanhorn/printing-press-library) has merged eight of my CLIs, and I have a display fix open for Omarchy.
 
 <!-- COUNTS:START -->
-<sub>Data updated 2026-12-01 17:48 UTC · 9 directly merged upstream PRs · 5 GBrain contributions credited in releases · 4 open PRs</sub>
+<sub>Data updated 2026-12-01 18:03 UTC · 9 directly merged upstream PRs · 5 GBrain contributions credited in releases · 5 open PRs</sub>
 <!-- COUNTS:END -->
 
 <picture>
@@ -58,9 +58,9 @@ I contribute to the open-source tools I use. In GBrain, I traced a five-minute r
 <summary>Recent pull requests</summary>
 
 <!-- RECENT:START -->
+- [omacom/omarchy #21156](https://github.com/omacom/omarchy/pull/21156): Let a keyboard panel stay open while you use another monitor (open).
 - [omacom/omarchy #18429](https://github.com/omacom/omarchy/pull/18429): Keep the last physical display enabled beside headless outputs (4.5) (open).
 - [garrytan/gbrain #7380](https://github.com/garrytan/gbrain/pull/7380): fix(facts): index live pages by (source&#95;id, created&#95;at) so relink --conversation stops timing out (#7379) (incorporated in release with credit).
-- [garrytan/gbrain #7136](https://github.com/garrytan/gbrain/pull/7136): v0.60.324.0 perf(search): title arm OR fallback drops repeated words and matches titles only (#7135) (diagnosis credited in release).
 <!-- RECENT:END -->
 
 </details>
@@ -92,6 +92,7 @@ GBrain lands community work through maintainer release PRs. These original PRs a
 #### Open contributions
 
 <!-- PENDING:START -->
+- [omacom/omarchy #21156](https://github.com/omacom/omarchy/pull/21156): Let a keyboard panel stay open while you use another monitor
 - [omacom/omarchy #18429](https://github.com/omacom/omarchy/pull/18429): Keep the last physical display enabled beside headless outputs (4.5)
 - [block/buzz #4742](https://github.com/block/buzz/pull/4742): fix(workflow): honor enabled: false flag at execution time and persist it
 - [stablyai/orca #12139](https://github.com/stablyai/orca/pull/12139): fix(tasks): correct cross-repository GitHub work-item pagination
