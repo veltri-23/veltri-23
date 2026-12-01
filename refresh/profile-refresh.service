@@ -1,0 +1,12 @@
+[Unit]
+Description=Refresh the veltri-23 GitHub profile stats
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/share/profile-refresh/veltri-23/refresh/refresh.sh
+Environment=PATH=%h/.local/share/mise/shims:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Nice=19
+IOSchedulingClass=idle
+TimeoutStartSec=10min

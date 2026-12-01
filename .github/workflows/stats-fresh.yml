@@ -1,0 +1,29 @@
+name: Stats freshness
+# The stats refresh runs on Veltri Lab (refresh/refresh.sh). Each successful run stamps
+# PROFILE_REFRESH_LAST_RUN; this fails, and GitHub emails the owner, when that goes stale.
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail when the Veltri Lab refresh has stopped
+        env:
+          LAST_RUN: ${{ vars.PROFILE_REFRESH_LAST_RUN }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, os, sys
+          raw = os.environ.get("LAST_RUN", "")
+          if not raw:
+              sys.exit("The Veltri Lab refresh has never reported a successful run.")
+          last = dt.datetime.strptime(raw, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+          age = dt.datetime.now(dt.timezone.utc) - last
+          print(f"Last successful refresh: {raw} UTC, {age} ago")
+          if age > dt.timedelta(hours=12):
+              sys.exit("No successful refresh in over 12 hours. Check profile-refresh.timer on Veltri Lab.")
+          PY
