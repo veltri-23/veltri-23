@@ -46,7 +46,7 @@ Get your time back without putting an AI agent on payroll. Open-source desktop a
 I contribute to the open-source tools I use. In GBrain, I traced a five-minute relink timeout to a missing database index; on my 116,000-page database the same run now takes **0.6 seconds**, and [the fix shipped in a release with credit](https://github.com/garrytan/gbrain/pull/7485). [Printing Press](https://github.com/mvanhorn/printing-press-library) has merged eight of my CLIs, and I have a display fix open for Omarchy.
 
 <!-- COUNTS:START -->
-<sub>Data updated 2026-12-06 00:03 UTC · 9 directly merged upstream PRs · 5 GBrain contributions credited in releases · 5 open PRs</sub>
+<sub>Data updated 2026-12-06 09:18 UTC · 9 directly merged upstream PRs · 5 GBrain contributions credited in releases · 5 open PRs</sub>
 <!-- COUNTS:END -->
 
 <picture>
