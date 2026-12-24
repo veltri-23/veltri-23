@@ -46,7 +46,7 @@ Get your time back without putting an AI agent on payroll. Open-source desktop a
 I contribute to the open-source tools I use. In GBrain, I traced a five-minute relink timeout to a missing database index; on my 116,000-page database the same run now takes **0.6 seconds**, and [the fix shipped in a release with credit](https://github.com/garrytan/gbrain/pull/7485). [Printing Press](https://github.com/mvanhorn/printing-press-library) has merged eight of my CLIs, and I have a display fix open for Omarchy.
 
 <!-- COUNTS:START -->
-<sub>Data updated 2026-12-24 10:48 UTC · 9 directly merged upstream PRs · 5 GBrain contributions credited in releases · 5 open PRs</sub>
+<sub>Data updated 2026-12-24 17:33 UTC · 9 directly merged upstream PRs · 5 GBrain contributions credited in releases · 4 open PRs</sub>
 <!-- COUNTS:END -->
 
 <picture>
@@ -95,7 +95,6 @@ GBrain lands community work through maintainer release PRs. These original PRs a
 - [omacom/omarchy #21156](https://github.com/omacom/omarchy/pull/21156): Let a keyboard panel stay open while you use another monitor
 - [omacom/omarchy #18429](https://github.com/omacom/omarchy/pull/18429): Keep the last physical display enabled beside headless outputs (4.5)
 - [block/buzz #4742](https://github.com/block/buzz/pull/4742): fix(workflow): honor enabled: false flag at execution time and persist it
-- [stablyai/orca #12139](https://github.com/stablyai/orca/pull/12139): fix(tasks): correct cross-repository GitHub work-item pagination
 - [NousResearch/hermes-agent #76616](https://github.com/NousResearch/hermes-agent/pull/76616): feat(desktop): add safe current backend restart
 <!-- PENDING:END -->
 
