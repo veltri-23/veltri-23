@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "user": "veltri-23",
-  "updated_at": "2026-12-30 00:18 UTC",
+  "updated_at": "2026-12-30 00:33 UTC",
   "account_created": "2026-06-01",
   "years": [
     2026
@@ -2948,7 +2948,7 @@
       "number": 18429,
       "title": "Keep the last physical display enabled beside headless outputs (4.5)",
       "url": "https://github.com/omacom/omarchy/pull/18429",
-      "state": "open",
+      "state": "closed",
       "draft": false,
       "merged_at": null,
       "created_at": "2026-11-11T06:14:17Z"
