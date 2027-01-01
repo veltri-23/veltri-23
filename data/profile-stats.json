@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "user": "veltri-23",
-  "updated_at": "2026-12-31 16:03 UTC",
+  "updated_at": "2027-01-01 00:03 UTC",
   "account_created": "2026-06-01",
   "years": [
     2026
@@ -1471,10 +1471,6 @@
   ],
   "recent": [
     {
-      "date": "2026-01-01",
-      "count": 0
-    },
-    {
       "date": "2026-01-02",
       "count": 0
     },
@@ -2929,6 +2925,10 @@
     {
       "date": "2026-12-31",
       "count": 1
+    },
+    {
+      "date": "2027-01-01",
+      "count": 0
     }
   ],
   "lifetime_contributions": 17606,
